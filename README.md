@@ -8,9 +8,9 @@ Bento düzeninde, tek sayfalık, bağımlılıksız bir statik site. [Astro Bent
 
 - **Bento grid:** intro, stack, canlı saatler (Türkiye + ziyaretçi), "şu an", iletişim, projeler, mini terminal, renk seçici ve footer.
 - **TR / EN:** sağ üstteki düğmeyle anında dil değişir; tercih `localStorage`'da saklanır.
-- **5 aksan rengi:** kırmızı, sarı, yeşil, mavi, mor. Piksel avatar ve vurgular temayla birlikte renk değiştirir.
+- **5 aksan rengi:** kırmızı, sarı, yeşil, mavi, mor. Vurgular ve ikonlar temayla birlikte renk değiştirir; profil fotoğrafı ham haliyle durur.
 - **Çalışan mini terminal:** `help`, `whoami`, `ls`, `cat about.txt`, `date`, `clear` komutları; `↑` / `↓` ile geçmiş.
-- **Kopyala düğmesi:** e-posta adresini tek tıkla panoya kopyalar.
+- **Kopyala düğmesi:** `contact@keremdurgut.me` adresini tek tıkla panoya kopyalar.
 - **Erişilebilirlik:** skip-link, semantik başlıklar, `focus-visible`, aria etiketleri, klavyeyle kullanılabilir kontroller, `prefers-reduced-motion` desteği.
 - **Ekstralar:** 404 sayfası, Open Graph görseli, favicon, `sitemap.xml`, `robots.txt`.
 
@@ -23,7 +23,7 @@ assets/
   styles.css               tüm stiller (tokens, kartlar, responsive, animasyonlar)
   app.js                   dil, tema, saatler, kopyalama, terminal
   fonts/                   Departure Mono (WOFF2 + OFL lisansı)
-  img/                     piksel avatar varyantları, favicon, og.png
+  img/                     profil fotoğrafı, favicon, og.png
 .nojekyll                  GitHub Pages'in Jekyll'i atlaması için
 robots.txt, sitemap.xml
 LICENSE                    MIT (kod)
@@ -36,7 +36,7 @@ LICENSE                    MIT (kod)
 - **Dinamik metinler:** saat farkı, terminal çıktıları, kopyalama bildirimi ve sayfa başlığı `assets/app.js` içindeki `STR` ve `META` sözlüklerinde.
 - **Renkler:** `assets/styles.css` başındaki `:root` ve `html[data-accent="..."]` blokları; swatch renkleri `.swatch[data-set-accent="..."]` kurallarında.
 - **Projeler:** `index.html` içindeki `.proj-list` listesi.
-- **Avatar:** `assets/img/avatar-{red,amber,green,blue,violet}.png`. 48×48 piksel gridin 8× nearest-neighbor büyütülmüş hali. GitHub avatarı değişirse aynı işlemle yeniden üretilebilir.
+- **Profil fotoğrafı:** `assets/img/avatar.webp` — `manul.jpg` fotoğrafının kare kırpılıp 640×640 webp olarak kaydedilmiş hali. Favicon ve `apple-touch-icon` aynı fotoğrafın yüz kısmından üretilir.
 
 ## Yerelde önizleme
 
@@ -53,4 +53,5 @@ python3 -m http.server 8000
 
 - **Kod:** MIT — bkz. [LICENSE](LICENSE).
 - **Departure Mono:** Helena Zhang tarafından tasarlanan yazı tipi, SIL Open Font License 1.1 — lisans metni `assets/fonts/DepartureMono-LICENSE.txt` içinde.
-- **Tasarım ilhamı:** [Ladvace/astro-bento-portfolio](https://github.com/Ladvace/astro-bento-portfolio) (MIT). GitHub, kopyala, onay, yıldız ve ok ikonlarının piksel yolları bu projeden uyarlanmıştır.
+- **Tasarım ilhamı:** [Gianmarco Cavallo](https://gianmarcocavallo.com/) — [Ladvace/astro-bento-portfolio](https://github.com/Ladvace/astro-bento-portfolio) (MIT). GitHub, kopyala, onay, yıldız ve ok ikonlarının piksel yolları bu projeden uyarlanmıştır.
+- **Yapım:** Apollo ile yapıldı.

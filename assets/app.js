@@ -16,49 +16,51 @@
   /* ---------- sözlükler ---------- */
   const META = {
     tr: {
-      title: 'Kerem Durgut — Bilgisayar Mühendisliği Öğrencisi',
-      desc: "Kerem Durgut'un kişisel portfolyosu: Gazi Üniversitesi'nde Bilgisayar Mühendisliği öğrencisi; Linux, açık kaynak ve küçük araçlar.",
+      title: 'Kerem Durgut · Bilgisayar Mühendisliği Öğrencisi',
+      desc: "Kerem Durgut'un kişisel portfolyosu: Gazi Üniversitesi'nde Bilgisayar Mühendisliği öğrencisi; Linux, düşük seviyeli sistemler ve açık kaynak.",
     },
     en: {
-      title: 'Kerem Durgut — Computer Engineering Student',
-      desc: 'Personal portfolio of Kerem Durgut, a Computer Engineering student at Gazi University into Linux, open source and small tools.',
+      title: 'Kerem Durgut · Computer Engineering Student',
+      desc: 'Personal portfolio of Kerem Durgut, a Computer Engineering student at Gazi University into Linux, low-level systems and open source.',
     },
   };
 
   const STR = {
     tr: {
-      whoami: 'kerem — bilgisayar mühendisliği öğrencisi',
+      whoami: 'kerem · bilgisayar mühendisliği öğrencisi',
       termHelp: 'komutlar: help, whoami, ls, cat <dosya>, date, clear',
       ls: 'about.txt  interests.txt  projects/  contact.txt',
       catAbout: "Gazi Üniversitesi'nde Bilgisayar Mühendisliği öğrencisiyim; Linux, düşük seviyeli sistemler ve açık kaynakla ilgileniyorum.",
-      catInterests: 'linux, kernel, açık kaynak, küçük araçlar, ders projeleri',
-      catProjects: "ApodEngine, virtual_led, zero-trust-personal-vault — hepsi GitHub'da.",
-      catContact: 'keremdurgut265@gmail.com · github.com/KeremDurgut',
-      catUsage: 'kullanım: cat <dosya> — dosyaları görmek için ls',
-      noFile: (f) => `dosya bulunamadı: ${f} — ls dene`,
-      notFound: (c) => `komut bulunamadı: ${c} — 'help' dene`,
+      catInterests: 'linux, kernel, açık kaynak, düşük seviyeli sistemler, qt',
+      catProjects: "ApodEngine, virtual_led, Pardus, Turkcell Decision Engine · hepsi GitHub'da.",
+      catContact: 'contact@keremdurgut.me · github.com/KeremDurgut',
+      catUsage: 'kullanım: cat <dosya> (dosyaları görmek için ls)',
+      noFile: (f) => `dosya bulunamadı: ${f} (ls dene)`,
+      notFound: (c) => `komut bulunamadı: ${c} ('help' dene)`,
       copied: 'E-posta kopyalandı',
-      copyFail: 'Kopyalanamadı — elle seçebilirsin',
+      copyFail: 'Kopyalanamadı, elle seçebilirsin',
       same: 'Türkiye ile aynı saat dilimindesin',
       ahead: (h, m) => `Türkiye saati senden ${h} saat${m ? ' ' + m + ' dakika' : ''} önde`,
       behind: (h, m) => `Türkiye saati senden ${h} saat${m ? ' ' + m + ' dakika' : ''} geride`,
+      colors: { red: 'kırmızı', amber: 'sarı', green: 'yeşil', blue: 'mavi', violet: 'mor' },
     },
     en: {
-      whoami: 'kerem — computer engineering student',
+      whoami: 'kerem · computer engineering student',
       termHelp: 'commands: help, whoami, ls, cat <file>, date, clear',
       ls: 'about.txt  interests.txt  projects/  contact.txt',
       catAbout: 'I study Computer Engineering at Gazi University; into Linux, low-level systems and open source.',
-      catInterests: 'linux, kernel, open source, small tools, course projects',
-      catProjects: 'ApodEngine, virtual_led, zero-trust-personal-vault — all on GitHub.',
-      catContact: 'keremdurgut265@gmail.com · github.com/KeremDurgut',
-      catUsage: 'usage: cat <file> — use ls to list files',
-      noFile: (f) => `no such file: ${f} — try ls`,
-      notFound: (c) => `command not found: ${c} — try 'help'`,
+      catInterests: 'linux, kernel, open source, low-level systems, qt',
+      catProjects: 'ApodEngine, virtual_led, Pardus, Turkcell Decision Engine · all on GitHub.',
+      catContact: 'contact@keremdurgut.me · github.com/KeremDurgut',
+      catUsage: 'usage: cat <file> (use ls to list files)',
+      noFile: (f) => `no such file: ${f} (try ls)`,
+      notFound: (c) => `command not found: ${c} (try 'help')`,
       copied: 'Email copied',
-      copyFail: 'Copy failed — select it manually',
+      copyFail: 'Copy failed, select it manually',
       same: 'You are in the same time zone as Turkey',
       ahead: (h, m) => `Turkey is ${h}h${m ? ' ' + m + 'm' : ''} ahead of you`,
       behind: (h, m) => `Turkey is ${h}h${m ? ' ' + m + 'm' : ''} behind you`,
+      colors: { red: 'red', amber: 'amber', green: 'green', blue: 'blue', violet: 'violet' },
     },
   };
 
@@ -115,17 +117,26 @@
     });
     document.querySelectorAll('.copy-btn.copied').forEach((btn) => btn.classList.remove('copied'));
 
+    updateAccentLabel();
     resetTerminal();
     updateClocks();
   }
 
   /* ---------- renk teması ---------- */
+  function updateAccentLabel() {
+    const el = document.querySelector('[data-accent-name]');
+    if (!el) return;
+    const current = ACCENTS.includes(root.dataset.accent) ? root.dataset.accent : 'red';
+    el.textContent = STR[lang].colors[current];
+  }
+
   function setAccent(name, persist = true) {
     const accent = ACCENTS.includes(name) ? name : 'red';
     root.dataset.accent = accent;
     document.querySelectorAll('[data-set-accent]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.setAccent === accent));
     });
+    updateAccentLabel();
     if (persist) {
       try { localStorage.setItem('kd-accent', accent); } catch { /* gizli mod */ }
     }

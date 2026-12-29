@@ -244,7 +244,7 @@ img { max-width: 100%; }
     grid-template-areas:
       "intro intro intro stack"
       "intro intro intro stack"
-      "time now proj stack"
+      "time now proj theme"
       "time contact proj theme"
       "term term proj foot";
     grid-auto-rows: minmax(132px, auto);
@@ -355,31 +355,22 @@ img { max-width: 100%; }
   width: 108px;
   height: 108px;
   margin: 2px 0 2px 2px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: #1a1a1d;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.025);
+  animation: float 6s ease-in-out infinite;
 }
-.avatar::before {
-  content: "";
-  position: absolute;
-  inset: -10%;
-  z-index: 0;
-  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 36%, transparent), transparent 66%);
-  filter: blur(16px);
-  opacity: 0.9;
-  pointer-events: none;
-}
-.avatar-px {
-  position: relative;
-  z-index: 1;
-  display: none;
+.avatar-photo {
+  display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
-  animation: float 5.5s ease-in-out infinite;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 0.35s ease;
 }
-html[data-accent="red"] .avatar-px[data-accent-img="red"],
-html[data-accent="amber"] .avatar-px[data-accent-img="amber"],
-html[data-accent="green"] .avatar-px[data-accent-img="green"],
-html[data-accent="blue"] .avatar-px[data-accent-img="blue"],
-html[data-accent="violet"] .avatar-px[data-accent-img="violet"] { display: block; }
+.avatar:hover .avatar-photo { transform: scale(1.04); }
 
 @media (min-width: 660px) {
   .intro {
@@ -452,7 +443,7 @@ html[data-accent="violet"] .avatar-px[data-accent-img="violet"] { display: block
 @media (min-width: 660px) and (max-width: 1079px) {
   .stack-groups {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 24px;
     align-content: start;
   }
@@ -782,8 +773,8 @@ html[data-accent="violet"] .avatar-px[data-accent-img="violet"] { display: block
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  padding: 18px;
+  gap: 15px;
+  padding: 20px 18px;
 }
 
 .micro-label {
@@ -795,15 +786,15 @@ html[data-accent="violet"] .avatar-px[data-accent-img="violet"] { display: block
   text-transform: uppercase;
 }
 
-.swatches { display: flex; align-items: center; gap: 13px; }
+.swatches { display: flex; align-items: center; gap: 14px; }
 
 .swatch {
   position: relative;
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
   padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--sw);
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -820,6 +811,13 @@ html[data-accent="violet"] .avatar-px[data-accent-img="violet"] { display: block
   box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--sw);
 }
 
+.accent-name {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
 /* ---------- footer card ---------- */
 .foot {
   display: flex;
@@ -834,7 +832,10 @@ html[data-accent="violet"] .avatar-px[data-accent-img="violet"] { display: block
 }
 .foot p { margin: 0; }
 .foot-main { color: var(--muted); font-size: 12px; }
-.foot-sub { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.foot-sub { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.foot-sub > span { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.foot-link { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; transition: color 0.15s ease; }
+.foot-link:hover { color: var(--accent-ink); }
 .heart { color: var(--accent-ink); font-family: system-ui, sans-serif; font-size: 11px; line-height: 1; }
 
 /* ---------- motion ---------- */
