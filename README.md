@@ -1,1 +1,56 @@
-# KeremDurgut.github.io
+# keremdurgut.github.io
+
+Kişisel portfolyo sitesi — **https://keremdurgut.github.io**
+
+Bento düzeninde, tek sayfalık, bağımlılıksız bir statik site. [Astro Bento Portfolio](https://github.com/Ladvace/astro-bento-portfolio) projesinden ilham alan sade bir yorum: build adımı, framework, veritabanı, guestbook, 3D küre ya da mevsimsel süs yok. Sadece HTML, CSS ve biraz JavaScript.
+
+## Neler var?
+
+- **Bento grid:** intro, stack, canlı saatler (Türkiye + ziyaretçi), "şu an", iletişim, projeler, mini terminal, renk seçici ve footer.
+- **TR / EN:** sağ üstteki düğmeyle anında dil değişir; tercih `localStorage`'da saklanır.
+- **5 aksan rengi:** kırmızı, sarı, yeşil, mavi, mor. Piksel avatar ve vurgular temayla birlikte renk değiştirir.
+- **Çalışan mini terminal:** `help`, `whoami`, `ls`, `cat about.txt`, `date`, `clear` komutları; `↑` / `↓` ile geçmiş.
+- **Kopyala düğmesi:** e-posta adresini tek tıkla panoya kopyalar.
+- **Erişilebilirlik:** skip-link, semantik başlıklar, `focus-visible`, aria etiketleri, klavyeyle kullanılabilir kontroller, `prefers-reduced-motion` desteği.
+- **Ekstralar:** 404 sayfası, Open Graph görseli, favicon, `sitemap.xml`, `robots.txt`.
+
+## Dosyalar
+
+```
+index.html                 ana sayfa (Türkçe metinler + data-en ile İngilizce karşılıkları)
+404.html                   kayıp sayfa
+assets/
+  styles.css               tüm stiller (tokens, kartlar, responsive, animasyonlar)
+  app.js                   dil, tema, saatler, kopyalama, terminal
+  fonts/                   Departure Mono (WOFF2 + OFL lisansı)
+  img/                     piksel avatar varyantları, favicon, og.png
+.nojekyll                  GitHub Pages'in Jekyll'i atlaması için
+robots.txt, sitemap.xml
+LICENSE                    MIT (kod)
+```
+
+## Düzenleme rehberi
+
+- **Türkçe metinler:** `index.html` içinde doğrudan düzenlenir.
+- **İngilizce metinler:** aynı etiketteki `data-en="..."` özniteliğinde durur. `aria-label`, `title`, `placeholder` için `data-en-aria-label`, `data-en-title`, `data-en-placeholder` kullanılır.
+- **Dinamik metinler:** saat farkı, terminal çıktıları, kopyalama bildirimi ve sayfa başlığı `assets/app.js` içindeki `STR` ve `META` sözlüklerinde.
+- **Renkler:** `assets/styles.css` başındaki `:root` ve `html[data-accent="..."]` blokları; swatch renkleri `.swatch[data-set-accent="..."]` kurallarında.
+- **Projeler:** `index.html` içindeki `.proj-list` listesi.
+- **Avatar:** `assets/img/avatar-{red,amber,green,blue,violet}.png`. 48×48 piksel gridin 8× nearest-neighbor büyütülmüş hali. GitHub avatarı değişirse aynı işlemle yeniden üretilebilir.
+
+## Yerelde önizleme
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## Yayınlama
+
+`main` dalına push etmek yeterli: GitHub Pages bu depoyu `main / (root)` üzerinden yayınlar. `CNAME` dosyası yoktur; alan adı `keremdurgut.github.io` olarak kalır.
+
+## Teşekkür ve lisanslar
+
+- **Kod:** MIT — bkz. [LICENSE](LICENSE).
+- **Departure Mono:** Helena Zhang tarafından tasarlanan yazı tipi, SIL Open Font License 1.1 — lisans metni `assets/fonts/DepartureMono-LICENSE.txt` içinde.
+- **Tasarım ilhamı:** [Ladvace/astro-bento-portfolio](https://github.com/Ladvace/astro-bento-portfolio) (MIT). GitHub, kopyala, onay, yıldız ve ok ikonlarının piksel yolları bu projeden uyarlanmıştır.

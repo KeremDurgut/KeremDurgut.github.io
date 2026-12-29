@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr" data-accent="red">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Kerem Durgut</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    try {
+      var accents = ['red', 'amber', 'green', 'blue', 'violet'];
+      var saved = localStorage.getItem('kd-accent');
+      if (saved && accents.indexOf(saved) > -1) document.documentElement.dataset.accent = saved;
+      if (localStorage.getItem('kd-lang') === 'en') document.documentElement.lang = 'en';
+    } catch (e) {}
+  </script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <main class="nf-wrap">
+    <section class="card nf-card" aria-labelledby="nf-title">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="nf-title" id="nf-title" data-en="Looks like you're lost.">Kaybolmuş görünüyorsun.</h1>
+      <p class="nf-text" data-en="This page doesn't exist — or it moved somewhere else.">Böyle bir sayfa yok — ya da başka bir yere taşındı.</p>
+      <a class="nf-btn" href="/"><span aria-hidden="true">←</span> <span data-en="back home">ana sayfaya dön</span></a>
+    </section>
+  </main>
+</body>
+</html>
