@@ -1,6 +1,6 @@
-# keremdurgut.github.io
+# keremdurgut.me
 
-Kişisel portfolyo sitesi — **https://keremdurgut.github.io**
+Kişisel portfolyo sitesi — **https://keremdurgut.me** (eski adres `keremdurgut.github.io` buraya yönlenir)
 
 Bento düzeninde, tek sayfalık, bağımlılıksız bir statik site. [Astro Bento Portfolio](https://github.com/Ladvace/astro-bento-portfolio) projesinden ilham alan sade bir yorum: build adımı, framework, veritabanı, guestbook, 3D küre ya da mevsimsel süs yok. Sadece HTML, CSS ve biraz JavaScript.
 
@@ -24,6 +24,7 @@ assets/
   app.js                   dil, tema, saatler, kopyalama, terminal
   fonts/                   Departure Mono (WOFF2 + OFL lisansı)
   img/                     profil fotoğrafı, favicon, og.png
+CNAME                      özel alan adı: keremdurgut.me
 .nojekyll                  GitHub Pages'in Jekyll'i atlaması için
 robots.txt, sitemap.xml
 LICENSE                    MIT (kod)
@@ -47,7 +48,11 @@ python3 -m http.server 8000
 
 ## Yayınlama
 
-`main` dalına push etmek yeterli: GitHub Pages bu depoyu `main / (root)` üzerinden yayınlar. `CNAME` dosyası yoktur; alan adı `keremdurgut.github.io` olarak kalır.
+`main` dalına push etmek yeterli: GitHub Pages bu depoyu `main / (root)` üzerinden yayınlar. Özel alan adı repo kökündeki `CNAME` dosyasında (`keremdurgut.me`) tanımlıdır.
+
+- `@` A kayıtları GitHub Pages IP'lerine (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) bakar.
+- `www` CNAME kaydı `keremdurgut.github.io` adresine yönlendirilir (www, GitHub tarafından apex'e çevrilir).
+- `ssh`, `git`, `mail`, `panel`, `sifre` gibi alt alan adları ayrı sunucuda (Caddy) kalır; `*` wildcard onları karşılar.
 
 ## Teşekkür ve lisanslar
 
