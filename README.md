@@ -7,7 +7,7 @@ Bento düzeninde, tek sayfalık, bağımlılıksız bir statik site. [Astro Bent
 ## Neler var?
 
 - **Bento grid:** intro, stack, canlı saatler (Türkiye + ziyaretçi), "şu an", iletişim, projeler, mini terminal, renk seçici ve footer.
-- **`/now` sayfası:** şu an neyle ilgilendiğimin detaylı hali (eğitim, topluluklar, açık kaynak, odak ve yakın hedefler); TR/EN.
+- **`/now` sayfası:** zaman çizelgesi biçiminde bir güncelleme günlüğü; en yeni kayıt en üstte (tarih, kısa özet ve alt başlıklar); TR/EN.
 - **TR / EN:** sağ üstteki düğmeyle anında dil değişir; tercih `localStorage`'da saklanır.
 - **5 aksan rengi:** kırmızı, sarı, yeşil, mavi, mor. Vurgular ve ikonlar temayla birlikte renk değiştirir; profil fotoğrafı ham haliyle durur.
 - **Çalışan mini terminal:** `help`, `whoami`, `ls`, `cat about.txt`, `date`, `clear` komutları; `↑` / `↓` ile geçmiş.
@@ -39,6 +39,7 @@ LICENSE                    MIT (kod)
 - **Dinamik metinler:** saat farkı, terminal çıktıları, kopyalama bildirimi ve sayfa başlığı `assets/app.js` içindeki `STR` ve `META` sözlüklerinde.
 - **Renkler:** `assets/styles.css` başındaki `:root` ve `html[data-accent="..."]` blokları; swatch renkleri `.swatch[data-set-accent="..."]` kurallarında.
 - **Projeler:** `index.html` içindeki `.proj-list` listesi.
+- **`/now` güncellemeleri:** `now/index.html` içindeki `<ol class="timeline">` listesinin **en üstüne** yeni bir `<li>` bloğu eklenir. Tarih `<time datetime="YYYY-MM-DD">` ve `data-en` karşılığı güncellenir; "en güncel" etiketi CSS ile yalnızca ilk kayıtta görünür. Eski kayıtlar aşağıda kalır, sayfa uzadıkça scrollanır.
 - **Profil fotoğrafı:** `assets/img/avatar.webp` — `manul.jpg` fotoğrafının kare kırpılıp 640×640 webp olarak kaydedilmiş hali. Favicon ve `apple-touch-icon` aynı fotoğrafın yüz kısmından üretilir.
 
 ## Yerelde önizleme

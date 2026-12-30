@@ -48,76 +48,80 @@
       </nav>
     </header>
 
-    <main id="main" class="now-layout" tabindex="-1">
-      <!-- Hero -->
-      <section class="card now-hero" style="--i:0" aria-labelledby="now-page-title">
-        <div class="now-hero-top">
-          <p class="eyebrow">now</p>
-          <span class="now-updated">
-            <span data-en="last updated">son güncelleme</span> · <time datetime="2026-12-30" data-en="Dec 30, 2026">30 Aralık 2026</time>
-          </span>
-        </div>
-        <h1 id="now-page-title" data-en="Now">Şu an</h1>
-        <p class="lede" data-en="I live in Ankara, Türkiye. I focus on Linux systems engineering and low-level software; right now I'm learning C systems programming and compiler optimizations.">Ankara'da yaşıyorum. Linux sistem mühendisliği ve low-level yazılım üzerine yoğunlaşıyorum; C ile sistem programlama ve derleyici optimizasyonları öğreniyorum.</p>
-        <div class="now-pills">
-          <span class="now-pill"><span class="dot" aria-hidden="true"></span><span>Ankara, Türkiye</span></span>
-          <span class="now-pill"><span data-en="Gazi University · 4th year">Gazi Üniversitesi · 4. sınıf</span></span>
-        </div>
-      </section>
+    <main id="main" tabindex="-1">
+      <h1 class="sr-only" data-en="Now">Şu an</h1>
 
-      <!-- 01 Education & community -->
-      <section class="card now-card" style="--i:1" aria-labelledby="now-edu">
-        <h2 id="now-edu"><span class="now-num">01</span><span data-en="Education &amp; community">Eğitim &amp; topluluk</span></h2>
-        <ul class="now-list">
-          <li data-en="Computer Engineering at Gazi University, 4th year.">Gazi Üniversitesi Bilgisayar Mühendisliği, 4. sınıf.</li>
-          <li data-en="Volunteer at the GaziSiber community.">GaziSiber Topluluğu'nda gönüllüyüm.</li>
-          <li data-en="Co-founder of GaziSiber's Free Software and Linux team.">GaziSiber Özgür Yazılım ve Linux ekibinin kurucularındanım.</li>
-          <li data-en="Competing in the Çelikkubbe Air Defense Systems competition at Teknofest.">Teknofest'te Çelikkubbe Hava Savunma Sistemleri yarışmasına katılıyorum.</li>
-        </ul>
-      </section>
-
-      <!-- 02 Open source -->
-      <section class="card now-card" style="--i:2" aria-labelledby="now-oss">
-        <h2 id="now-oss"><span class="now-num">02</span><span data-en="Open source">Açık kaynak</span></h2>
-        <ul class="now-list">
-          <li data-en="I maintain the Pardus KDE Plasma Community edition with PardusC.">PardusC ile Pardus KDE Plasma Topluluk sürümünü maintain ediyorum.</li>
-          <li data-en="Just getting started with GazOS Linux, our own distribution.">GazOS Linux'a yeni başladım; kendi dağıtımımızı kuruyoruz.</li>
-        </ul>
-      </section>
-
-      <!-- 03 Focus -->
-      <section class="card now-card" style="--i:3" aria-labelledby="now-focus">
-        <h2 id="now-focus"><span class="now-num">03</span><span data-en="Focus">Odak</span></h2>
-        <ul class="now-list">
-          <li data-en="Linux systems engineering">Linux sistem mühendisliği</li>
-          <li data-en="Low-level software">Low-level yazılım</li>
-          <li data-en="Fundamentals of the Linux operating system">Linux işletim sisteminin temelleri</li>
-          <li data-en="Systems programming in C">C ile sistem programlama</li>
-        </ul>
-      </section>
-
-      <!-- 04 Near-term goals -->
-      <section class="card now-card" style="--i:4" aria-labelledby="now-goals">
-        <h2 id="now-goals"><span class="now-num">04</span><span data-en="Near-term goals">Yakın hedefler</span></h2>
-        <ul class="now-list">
-          <li data-en="Get better at systems engineering with C.">C ile sistem mühendisliğinde kendimi geliştirmek.</li>
-          <li data-en="Study compiler optimization with C.">C ile compiler optimizasyonu konularına çalışmak.</li>
-        </ul>
-      </section>
-
-      <!-- Note -->
-      <section class="card now-note" style="--i:5">
-        <p><span data-en="This is a /now page: a short note on what I'm focused on right now.">Bu bir /now sayfası: şu an neyle ilgilendiğimi kısaca anlatır.</span></p>
+      <div class="now-head">
+        <p class="now-kicker">
+          <span class="eyebrow">now</span>
+          <span class="now-sep" aria-hidden="true">/</span>
+          <span data-en="what I'm focused on · newest first">şu an neyle ilgilendiğim · en yeni en üstte</span>
+        </p>
         <a class="mini-link" href="https://nownownow.com/about" target="_blank" rel="noopener">
           <span data-en="what is a now page?">now sayfası nedir?</span> ↗
         </a>
-      </section>
+      </div>
+
+      <!-- En yeni güncelleme en üstte. Yeni kayıt eklemek için yeni bir <li> bloğunu listenin başına ekle. -->
+      <ol class="timeline">
+        <li>
+          <article class="update" aria-labelledby="update-2026-12-30">
+            <div class="update-head">
+              <h2 class="update-date" id="update-2026-12-30">
+                <time datetime="2026-12-30" data-en="December 30, 2026">30 Aralık 2026</time>
+              </h2>
+              <span class="latest" data-en="latest">en güncel</span>
+            </div>
+
+            <p class="update-summary" data-en="I live in Ankara; I'm a 4th-year Computer Engineering student at Gazi University. I focus on Linux systems engineering and low-level software, learning C systems programming and compiler optimizations.">Ankara'da yaşıyorum; Gazi Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Linux sistem mühendisliği ve low-level yazılım üzerine yoğunlaşıyor; C ile sistem programlama ve compiler optimizasyonları öğreniyorum.</p>
+
+            <div class="update-sections">
+              <section class="update-section" aria-labelledby="u-2026-12-30-edu">
+                <h3 id="u-2026-12-30-edu" data-en="Education &amp; community">Eğitim &amp; topluluk</h3>
+                <ul>
+                  <li data-en="Computer Engineering at Gazi University, 4th year.">Gazi Üniversitesi Bilgisayar Mühendisliği, 4. sınıf.</li>
+                  <li data-en="Volunteer at the GaziSiber community.">GaziSiber Topluluğu'nda gönüllüyüm.</li>
+                  <li data-en="Co-founder of GaziSiber's Free Software and Linux team.">GaziSiber Özgür Yazılım ve Linux ekibinin kurucularındanım.</li>
+                  <li data-en="Competing in the Çelikkubbe Air Defense Systems competition at Teknofest.">Teknofest'te Çelikkubbe Hava Savunma Sistemleri yarışmasına katılıyorum.</li>
+                </ul>
+              </section>
+
+              <section class="update-section" aria-labelledby="u-2026-12-30-oss">
+                <h3 id="u-2026-12-30-oss" data-en="Open source">Açık kaynak</h3>
+                <ul>
+                  <li data-en="I maintain the Pardus KDE Plasma Community edition with PardusC.">PardusC ile Pardus KDE Plasma Topluluk sürümünü maintain ediyorum.</li>
+                  <li data-en="Just getting started with GazOS Linux, our own distribution.">GazOS Linux'a yeni başladım; kendi dağıtımımızı kuruyoruz.</li>
+                </ul>
+              </section>
+
+              <section class="update-section" aria-labelledby="u-2026-12-30-focus">
+                <h3 id="u-2026-12-30-focus" data-en="Focus">Odak</h3>
+                <ul>
+                  <li data-en="Linux systems engineering">Linux sistem mühendisliği</li>
+                  <li data-en="Low-level software">Low-level yazılım</li>
+                  <li data-en="Fundamentals of the Linux operating system">Linux işletim sisteminin temelleri</li>
+                  <li data-en="Systems programming in C">C ile sistem programlama</li>
+                </ul>
+              </section>
+
+              <section class="update-section" aria-labelledby="u-2026-12-30-goals">
+                <h3 id="u-2026-12-30-goals" data-en="Near-term goals">Yakın hedefler</h3>
+                <ul>
+                  <li data-en="Get better at systems engineering with C.">C ile sistem mühendisliğinde kendimi geliştirmek.</li>
+                  <li data-en="Study compiler optimization with C.">C ile compiler optimizasyonu konularına çalışmak.</li>
+                </ul>
+              </section>
+            </div>
+          </article>
+        </li>
+      </ol>
     </main>
 
-    <footer class="card foot now-foot" style="--i:6">
-      <p class="foot-main">© 2026 Kerem Durgut</p>
-      <p class="foot-sub">
+    <footer class="now-footer">
+      <p>© 2026 Kerem Durgut</p>
+      <p class="now-footer-credit">
         <span><span data-en="built with Apollo">Apollo ile yapıldı</span> <span class="heart" aria-hidden="true">♥</span></span>
+        <span class="now-footer-sep" aria-hidden="true">·</span>
         <span><span data-en="inspired by">ilham:</span> <a class="foot-link" href="https://gianmarcocavallo.com/" target="_blank" rel="noopener">Gianmarco Cavallo</a></span>
       </p>
     </footer>
