@@ -6,6 +6,7 @@
   const root = document.documentElement;
   const live = document.getElementById('live');
   const isHome = Boolean(document.querySelector('.bento'));
+  const pageId = document.body.dataset.page || (isHome ? 'home' : '');
   const HOME_TZ = 'Europe/Istanbul';
   const ACCENTS = ['red', 'amber', 'green', 'blue', 'violet'];
   const VISITOR_TZ = (() => {
@@ -15,13 +16,25 @@
 
   /* ---------- sözlükler ---------- */
   const META = {
-    tr: {
-      title: 'Kerem Durgut · Bilgisayar Mühendisliği Öğrencisi',
-      desc: "Kerem Durgut'un kişisel portfolyosu: Gazi Üniversitesi'nde Bilgisayar Mühendisliği öğrencisi; Linux, düşük seviyeli sistemler ve açık kaynak.",
+    home: {
+      tr: {
+        title: 'Kerem Durgut · Bilgisayar Mühendisliği Öğrencisi',
+        desc: "Kerem Durgut'un kişisel portfolyosu: Gazi Üniversitesi'nde Bilgisayar Mühendisliği öğrencisi; Linux, düşük seviyeli sistemler ve açık kaynak.",
+      },
+      en: {
+        title: 'Kerem Durgut · Computer Engineering Student',
+        desc: 'Personal portfolio of Kerem Durgut, a Computer Engineering student at Gazi University into Linux, low-level systems and open source.',
+      },
     },
-    en: {
-      title: 'Kerem Durgut · Computer Engineering Student',
-      desc: 'Personal portfolio of Kerem Durgut, a Computer Engineering student at Gazi University into Linux, low-level systems and open source.',
+    now: {
+      tr: {
+        title: 'Şu an · Kerem Durgut',
+        desc: 'Kerem Durgut şu an ne yapıyor: Gazi Üniversitesi Bilgisayar Mühendisliği 4. sınıf, GaziSiber, PardusC, GazOS Linux; Linux sistem mühendisliği ve low-level yazılım.',
+      },
+      en: {
+        title: 'Now · Kerem Durgut',
+        desc: 'What Kerem Durgut is focused on now: 4th-year Computer Engineering at Gazi University, GaziSiber, PardusC, GazOS Linux, Linux systems engineering and low-level software.',
+      },
     },
   };
 
@@ -94,11 +107,12 @@
       try { localStorage.setItem('kd-lang', lang); } catch { /* gizli mod */ }
     }
 
-    if (isHome) {
-      document.title = META[lang].title;
-      setMeta('description', META[lang].desc);
-      setMeta('og:title', META[lang].title, true);
-      setMeta('og:description', META[lang].desc, true);
+    const meta = META[pageId] && META[pageId][lang];
+    if (meta) {
+      document.title = meta.title;
+      setMeta('description', meta.desc);
+      setMeta('og:title', meta.title, true);
+      setMeta('og:description', meta.desc, true);
     }
 
     trHtml.forEach((html, el) => {

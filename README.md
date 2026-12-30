@@ -7,6 +7,7 @@ Bento düzeninde, tek sayfalık, bağımlılıksız bir statik site. [Astro Bent
 ## Neler var?
 
 - **Bento grid:** intro, stack, canlı saatler (Türkiye + ziyaretçi), "şu an", iletişim, projeler, mini terminal, renk seçici ve footer.
+- **`/now` sayfası:** şu an neyle ilgilendiğimin detaylı hali (eğitim, topluluklar, açık kaynak, odak ve yakın hedefler); TR/EN.
 - **TR / EN:** sağ üstteki düğmeyle anında dil değişir; tercih `localStorage`'da saklanır.
 - **5 aksan rengi:** kırmızı, sarı, yeşil, mavi, mor. Vurgular ve ikonlar temayla birlikte renk değiştirir; profil fotoğrafı ham haliyle durur.
 - **Çalışan mini terminal:** `help`, `whoami`, `ls`, `cat about.txt`, `date`, `clear` komutları; `↑` / `↓` ile geçmiş.
@@ -18,6 +19,7 @@ Bento düzeninde, tek sayfalık, bağımlılıksız bir statik site. [Astro Bent
 
 ```
 index.html                 ana sayfa (Türkçe metinler + data-en ile İngilizce karşılıkları)
+now/index.html             /now sayfası (detaylı "şu an" içeriği, TR/EN)
 404.html                   kayıp sayfa
 assets/
   styles.css               tüm stiller (tokens, kartlar, responsive, animasyonlar)
